@@ -54,9 +54,18 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
+MODEL_PATH = "traffic_sign_model.h5"
+
+MODEL_URL = "https://github.com/PreetiGautam23/Traffic_Sign_Recognition_System/releases/download/v1.0/traffic_sign_model.h5"
+
 @st.cache_resource
 def load_model():
-    return keras.models.load_model("traffic_sign_model.h5")
+    if not os.path.exists(MODEL_PATH):
+        import urllib.request
+        st.info("Downloading trained model...")
+        urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
+
+    return keras.models.load_model(MODEL_PATH)
 
 model = load_model()
 
